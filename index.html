@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daudi's Timer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Daudi's Timer</h1>
+        </header>
+        
+        <div class="timer-display">
+            <div class="timer-label">Time since last event</div>
+            <div class="timer-value" id="timer">00:00:00</div>
+        </div>
+        
+        <div class="last-event" id="lastEvent">
+            <p>No events logged yet</p>
+        </div>
+        
+        <button class="log-btn" id="logBtn">Log Event</button>
+        
+        <div class="recent-events">
+            <h2>Recent Events</h2>
+            <div id="eventsList"></div>
+        </div>
+    </div>
+    
+    <!-- Sweat droplet container for animation -->
+    <div id="dropletContainer"></div>
+    
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Log Gooning Event</h2>
+            
+            <!-- Password protection -->
+            <div class="form-group" id="passwordGroup">
+                <label for="password">Enter Access Code</label>
+                <input type="password" id="password" placeholder="Enter the secret code" required>
+                <button type="button" id="unlockBtn" class="submit-btn">Unlock</button>
+            </div>
+            
+            <form id="eventForm" style="display: none;">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <select id="name" required>
+                        <option value="">Select a name</option>
+                        <option value="add_new">+ Add new name</option>
+                    </select>
+                    <input type="text" id="nameInput" class="new-input" placeholder="Enter new name" style="display: none;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="eventType">Event Type</label>
+                    <select id="eventType" required>
+                        <option value="">Select event type</option>
+                        <option value="add_new">+ Add new event type</option>
+                    </select>
+                    <input type="text" id="eventTypeInput" class="new-input" placeholder="Enter new event type" style="display: none;">
+                </div>
+                
+                <button type="submit" class="submit-btn">Log Event</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
